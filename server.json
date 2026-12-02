@@ -1,0 +1,65 @@
+{
+  "name": "io.github.naveen6768/shotnode-studio",
+  "displayName": "ShotNode Studio",
+  "description": "Agent-first video framework: declarative JSON video projects rendered deterministically to MP4 with FFmpeg. 12 shotnode_* tools — create, add assets, build timelines, check, preview frames, render — all local, no cloud, no telemetry. Requires FFmpeg/ffprobe on PATH and Node 22+.",
+  "longDescription": "ShotNode Studio turns a described video into a declarative JSON project (one visual track joined by 27 FFmpeg transitions, overlay tracks for text/images, audio tracks mixed without normalization), validates it through a strict check gate, previews it frame-exactly, and renders it to a deterministic MP4 (same project + same assets + same FFmpeg build = same output). Projects are edited only through a validated JSON Patch protocol, so agent edits are atomic and never corrupt the document. Runs entirely on the user's machine.",
+  "version": "0.1.0",
+  "createdAt": "2026-11-21T00:00:00Z",
+  "updatedAt": "2026-11-21T00:00:00Z",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/naveen6768/shotnode_studio"
+  },
+  "websiteUrl": "https://github.com/naveen6768/shotnode_studio#readme",
+  "license": "Apache-2.0",
+  "authors": [
+    { "name": "ShotNode contributors" }
+  ],
+  "transport": {
+    "type": "stdio"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "shotnode-studio",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SHOTNODE_PROJECTS_ROOT",
+          "description": "Where projects live (default ~/ShotNodeProjects)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SHOTNODE_PYLIBS",
+          "description": "Pillow install dir used by the text tool (default ~/.shotnode/pylibs)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SHOTNODE_PYTHON",
+          "description": "Python interpreter for the text tool (default python3)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "tools": [
+    "shotnode_create_project",
+    "shotnode_list_projects",
+    "shotnode_get_project",
+    "shotnode_add_asset",
+    "shotnode_apply_patch",
+    "shotnode_add_clip",
+    "shotnode_add_text",
+    "shotnode_check_project",
+    "shotnode_preview_frame",
+    "shotnode_render_project",
+    "shotnode_inspect_project",
+    "shotnode_probe_media"
+  ]
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:;" />
+    <title>ShotNode Studio</title>
+    <script>
+      // Pre-paint theme boot (harvested pattern): last saved chrome lands on
+      // <html> before the first paint, so a night launch never paints paper first.
+      try {
+        const t = JSON.parse(localStorage.getItem('shotnode-appearance') ?? '{}');
+        let chrome = t.chrome === 'paper' || t.chrome === 'night' ? t.chrome : 'system';
+        if (chrome === 'system') chrome = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
+        document.documentElement.dataset.chrome = chrome;
+        if (t.accent) document.documentElement.dataset.accent = t.accent;
+      } catch { /* first run: page default */ }
+    </script>
+    <link rel="stylesheet" href="./shell.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">
+          <img src="../../branding/shotnode-logo-icon.png" alt="" class="brand-logo" />
+          <span class="brand-name">ShotNode Studio</span>
+          <span class="brand-version" id="appVersion"></span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn ghost" id="btnSettings" title="Settings">Settings</button>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- HOME -->
+        <section id="viewHome" class="view">
+          <div class="start-row">
+            <div class="start-copy">
+              <h1>Start something new.</h1>
+              <p class="muted">Local-first and deterministic — no account, no cloud, nothing phones home.</p>
+            </div>
+            <div class="start-cards">
+              <button class="start-card" data-kind="composition" data-orientation="landscape">
+                <span class="start-glyph">▭</span>
+                <span class="start-title">New composition</span>
+                <span class="start-sub">1920 × 1080 · opens in the studio</span>
+              </button>
+              <button class="start-card" data-kind="composition" data-orientation="vertical">
+                <span class="start-glyph">▯</span>
+                <span class="start-title">New vertical</span>
+                <span class="start-sub">1080 × 1920 · social clip</span>
+              </button>
+              <button class="start-card" data-kind="legacy">
+                <span class="start-glyph">{ }</span>
+                <span class="start-title">Legacy JSON project</span>
+                <span class="start-sub">agent/CLI patch protocol</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>Your projects</h2>
+            <span class="muted" id="projectsRootLabel"></span>
+          </div>
+          <div id="projectGrid" class="project-grid"></div>
+          <div id="emptyState" class="empty hidden">
+            <img src="../../branding/shotnode-logo-full.png" alt="" class="empty-logo" />
+            <p class="empty-title">No projects yet</p>
+            <p class="muted">Create one above — or run <code>shotnode init demo</code> from a terminal and it shows up here.</p>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="viewSettings" class="view hidden">
+          <div class="settings-wrap">
+            <div class="settings-group">
+              <h2>Appearance</h2>
+              <div class="row"><span class="label">Chrome</span>
+                <div class="segmented" id="segChrome">
+                  <button data-chrome="paper">Paper</button>
+                  <button data-chrome="night">Night</button>
+                  <button data-chrome="system">System</button>
+                </div>
+              </div>
+              <div class="row"><span class="label">Accent</span>
+                <div class="swatches" id="swAccents">
+                  <button data-accent="default" class="swatch accent-default" title="Green"></button>
+                  <button data-accent="sunset" class="swatch accent-sunset" title="Sunset"></button>
+                  <button data-accent="ocean" class="swatch accent-ocean" title="Ocean"></button>
+                  <button data-accent="mono" class="swatch accent-mono" title="Mono"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h2>Engine</h2>
+              <div class="row"><span class="label">Doctor</span>
+                <button class="btn" id="btnDoctor">Check again</button>
+              </div>
+              <div id="doctorList" class="doctor-list"><span class="muted">Not checked yet.</span></div>
+            </div>
+
+            <div class="settings-group">
+              <h2>Agents</h2>
+              <p class="muted">ShotNode Studio shares one engine with agents. The MCP server is already registered with ZCode from the CLI — 12 <code>shotnode_*</code> tools, same validator, same renderer.</p>
+              <p class="muted">Skills for agents live in <code>.agents/skills/</code>: <span id="skillsList" class="skills"></span></p>
+            </div>
+
+            <div class="settings-group">
+              <h2>About</h2>
+              <div class="kv"><span>Version</span><span id="aboutVersion"></span></div>
+              <div class="kv"><span>Projects root</span><span id="aboutRoot"></span></div>
+              <div class="kv"><span>Build</span><span>local, unsigned — see NOTICE for embedded stack attribution</span></div>
+            </div>
+          </div>
+          <button class="btn ghost settings-back" id="btnBack">← Back</button>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <dialog id="dlgNew" class="dialog">
+        <form method="dialog" id="formNew">
+          <h3>New project</h3>
+          <label class="field"><span>Name</span>
+            <input id="newName" name="name" placeholder="launch_teaser_v1" required pattern="[a-zA-Z0-9][a-zA-Z0-9_-]*" />
+          </label>
+          <label class="field"><span>Kind</span>
+            <select id="newKind">
+              <option value="composition|landscape">Composition · 1920×1080</option>
+              <option value="composition|vertical">Composition · 1080×1920</option>
+              <option value="composition|square">Composition · 1080×1080</option>
+              <option value="legacy">Legacy JSON project</option>
+            </select>
+          </label>
+          <label class="field" id="fpsField"><span>FPS (legacy)</span>
+            <select id="newFps"><option>30</option><option>24</option><option>60</option></select>
+          </label>
+          <p class="form-error hidden" id="newError"></p>
+          <div class="dialog-actions">
+            <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+            <button class="btn primary" value="ok" id="btnCreate">Create project</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="dlgConfirm" class="dialog">
+        <form method="dialog" id="formConfirm">
+          <h3 id="confirmTitle">Delete project?</h3>
+          <p class="muted" id="confirmBody"></p>
+          <div class="dialog-actions">
+            <button class="btn ghost" value="cancel">Cancel</button>
+            <button class="btn danger" value="ok" id="btnConfirm">Delete</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+    <script src="./shell.js"></script>
+  </body>
+</html>

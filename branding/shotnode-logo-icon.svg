@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ShotNode Studio logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#0E2A3A"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#glow)"/>
+  <rect x="30" y="30" width="452" height="452" rx="100" fill="none" stroke="#22D3EE" stroke-opacity="0.18" stroke-width="2"/>
+  <!-- timeline track -->
+  <line x1="112" y1="256" x2="400" y2="256" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+  <!-- shot: play triangle -->
+  <path d="M212 176 L352 256 L212 336 Z" fill="url(#mark)"/>
+  <!-- nodes -->
+  <circle cx="212" cy="176" r="20" fill="#22D3EE"/>
+  <circle cx="212" cy="336" r="20" fill="#22D3EE"/>
+  <circle cx="352" cy="256" r="20" fill="#2563EB"/>
+  <circle cx="212" cy="176" r="8" fill="#0B1220"/>
+  <circle cx="212" cy="336" r="8" fill="#0B1220"/>
+  <circle cx="352" cy="256" r="8" fill="#0B1220"/>
+</svg>

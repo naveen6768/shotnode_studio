@@ -1,0 +1,88 @@
+{
+  "name": "shotnode-studio",
+  "version": "0.1.0",
+  "description": "ShotNode Studio \u2014 agent-first video framework. Declarative video projects, deterministic FFmpeg rendering, CLI + local MCP server + agent skills. Desktop/agent companion to the ShotNode mobile editor.",
+  "license": "Apache-2.0",
+  "author": "ShotNode contributors",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "shotnode": "bin/shotnode.js"
+  },
+  "main": "electron/main.mjs",
+  "files": [
+    "bin/",
+    "src/",
+    "tools/",
+    "docs/",
+    "examples/",
+    ".agents/",
+    "branding/",
+    "electron/",
+    "studio/",
+    "test/"
+  ],
+  "scripts": {
+    "app": "electron .",
+    "app:screenshot": "electron . --screenshot",
+    "test": "bash test/e2e.sh",
+    "test:mcp": "node test/mcp_smoke.mjs",
+    "prepublishOnly": "bash test/e2e.sh && node test/mcp_smoke.mjs",
+    "dist:dir": "electron-builder --dir"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naveen6768/shotnode_studio.git"
+  },
+  "homepage": "https://github.com/naveen6768/shotnode_studio#readme",
+  "bugs": { "url": "https://github.com/naveen6768/shotnode_studio/issues" },
+  "keywords": [
+    "shotnode",
+    "video",
+    "ffmpeg",
+    "mcp",
+    "agent",
+    "cli",
+    "ai-video"
+  ],
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "pro.shotnode.studio",
+    "productName": "ShotNode Studio",
+    "files": [
+      "electron/**",
+      "studio/**",
+      "src/**",
+      "tools/**",
+      "branding/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "asarUnpack": [
+      "tools/**"
+    ],
+    "mac": {
+      "icon": "branding/shotnode-logo-icon.png",
+      "category": "public.app-category.video"
+    },
+    "asar": false
+  },
+  "dependencies": {
+    "@hyperframes/core": "0.9.75",
+    "@hyperframes/engine": "0.9.75",
+    "@hyperframes/lint": "0.9.75",
+    "@hyperframes/parsers": "0.9.75",
+    "@hyperframes/player": "0.9.75",
+    "@hyperframes/producer": "0.9.75",
+    "@hyperframes/studio": "0.9.75",
+    "@hyperframes/studio-server": "0.9.75",
+    "hyperframes": "0.9.75"
+  }
+}

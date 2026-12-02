@@ -1,0 +1,41 @@
+ShotNode Studio
+Copyright 2026 ShotNode contributors
+
+This product includes software developed as part of the ShotNode project.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the LICENSE file for the specific language governing permissions and
+limitations under the License.
+
+This product relies on the following external tools at runtime
+(not distributed with this product):
+
+- FFmpeg / ffprobe (https://ffmpeg.org) — used as external command-line
+  binaries for decoding, filtering and encoding.
+
+Portions of this product are built on the HyperFrames open-source stack
+(https://github.com/heygen-com/hyperframes), licensed under the Apache
+License, Version 2.0, and embedded as npm dependencies:
+
+  - @hyperframes/studio (embedded editor UI)
+  - @hyperframes/studio-server (embedded studio server)
+  - @hyperframes/core, @hyperframes/engine, @hyperframes/producer,
+    @hyperframes/player, @hyperframes/parsers, @hyperframes/lint
+  - hyperframes CLI (embedded as the studio/engine runtime)
+
+"HyperFrames" is a trademark of HeyGen; it is not used in this product's
+branding.
+
+The ShotNode Studio legacy engine (src/*.js — deterministic FFmpeg renderer,
+project/patch model, CLI, MCP server) is original ShotNode work.
+
+"ShotNode" and "ShotNode Studio" are product names of the ShotNode
+project.

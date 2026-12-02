@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="app.css">
+  <title>ShotNode Studio</title>
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand">
+      <img src="../branding/shotnode-logo-icon.png" alt="ShotNode">
+      <div class="brand-name"><b>ShotNode</b><span>Studio</span></div>
+    </div>
+    <button id="btnNew" class="new-btn">＋ New project</button>
+    <div class="side-label">Projects</div>
+    <ul id="projectList"></ul>
+    <div class="side-foot" id="appVersion"></div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <div id="projTitle">No project open</div>
+      <div id="projMeta"></div>
+      <div id="checkChip" class="chip idle">—</div>
+      <div class="spacer"></div>
+      <div id="lastRender" class="last-render"></div>
+      <label class="quality-label">Quality
+        <select id="quality">
+          <option value="draft">draft</option>
+          <option value="good" selected>good</option>
+          <option value="delivery">delivery</option>
+        </select>
+      </label>
+      <button id="btnRender" class="primary">Render MP4</button>
+      <div id="progressWrap" class="hidden">
+        <div id="progressTrack"><div id="progressBar"></div></div>
+        <span id="progressLabel"></span>
+      </div>
+    </header>
+
+    <section id="content">
+      <div id="previewPane">
+        <div id="frameWrap">
+          <img id="frameView" alt="Preview frame">
+          <div id="frameAt" class="hidden"></div>
+          <div id="emptyState" class="empty">
+            <img src="../branding/shotnode-logo-full.png" alt="">
+            <p>Create or open a project to start editing.<br>Agents can build it for you through the ShotNode MCP.</p>
+          </div>
+        </div>
+        <div id="strip"><div class="strip-hint">preview filmstrip</div></div>
+      </div>
+
+      <aside id="inspector">
+        <div class="tabs">
+          <button class="tab active" data-tab="clip">Clip</button>
+          <button class="tab" data-tab="check">Check</button>
+          <button class="tab" data-tab="assets">Assets</button>
+        </div>
+        <div id="tab-clip" class="tabpane active"></div>
+        <div id="tab-check" class="tabpane"></div>
+        <div id="tab-assets" class="tabpane"></div>
+      </aside>
+    </section>
+
+    <section id="timeline">
+      <div class="tl-head">
+        <span>Timeline</span>
+        <span id="tlDuration"></span>
+      </div>
+      <div id="tlScroll">
+        <div id="ruler"></div>
+        <div id="lanes"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlgNew">
+    <h3>New project</h3>
+    <label>Name <input id="npName" placeholder="launch_teaser_v1" spellcheck="false"></label>
+    <label>Orientation
+      <select id="npOrient">
+        <option value="landscape">Landscape 1920×1080</option>
+        <option value="vertical">Vertical 1080×1920</option>
+        <option value="square">Square 1080×1080</option>
+      </select>
+    </label>
+    <label>FPS
+      <select id="npFps"><option>24</option><option selected>30</option><option>60</option></select>
+    </label>
+    <div class="dlg-actions">
+      <button id="npCancel">Cancel</button>
+      <button id="npCreate" class="primary">Create</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
