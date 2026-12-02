@@ -1,7 +1,8 @@
 {
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.naveen6768/shotnode-studio",
   "displayName": "ShotNode Studio",
-  "description": "Agent-first video framework: declarative JSON video projects rendered deterministically to MP4 with FFmpeg. 12 shotnode_* tools — create, add assets, build timelines, check, preview frames, render — all local, no cloud, no telemetry. Requires FFmpeg/ffprobe on PATH and Node 22+.",
+  "description": "Local video creation with ShotNode CLI and MCP tools.",
   "longDescription": "ShotNode Studio turns a described video into a declarative JSON project (one visual track joined by 27 FFmpeg transitions, overlay tracks for text/images, audio tracks mixed without normalization), validates it through a strict check gate, previews it frame-exactly, and renders it to a deterministic MP4 (same project + same assets + same FFmpeg build = same output). Projects are edited only through a validated JSON Patch protocol, so agent edits are atomic and never corrupt the document. Runs entirely on the user's machine.",
   "version": "0.1.2",
   "createdAt": "2026-11-21T00:00:00Z",
@@ -13,7 +14,9 @@
   "websiteUrl": "https://github.com/naveen6768/shotnode_studio#readme",
   "license": "Apache-2.0",
   "authors": [
-    { "name": "ShotNode contributors" }
+    {
+      "name": "ShotNode contributors"
+    }
   ],
   "transport": {
     "type": "stdio"
