@@ -14,7 +14,7 @@ under `~/ShotNodeProjects` and an MP4 in its `renders/` directory.
 Set up once:
 
 ```bash
-npm install -g shotnode-studio@0.1.0     # or npm link inside a checkout
+npm install -g shotnode-studio     # or npm link inside a checkout
 bash tools/setup_text_tool.sh      # installs Pillow wheel-only into ~/.shotnode/pylibs
 shotnode doctor
 ```

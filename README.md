@@ -29,7 +29,7 @@ agent writes project.json  →  shotnode check  →  preview frames  →  (you a
 
 ```bash
 # prerequisites: Node 22+, FFmpeg on PATH (any build; drawtext/freetype NOT required)
-npm install -g shotnode-studio@0.1.0
+npm install -g shotnode-studio
 bash "$(npm root -g)/shotnode-studio/tools/setup_text_tool.sh"  # one-time text renderer setup
 shotnode doctor                    # verify the environment
 

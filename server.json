@@ -3,7 +3,7 @@
   "displayName": "ShotNode Studio",
   "description": "Agent-first video framework: declarative JSON video projects rendered deterministically to MP4 with FFmpeg. 12 shotnode_* tools — create, add assets, build timelines, check, preview frames, render — all local, no cloud, no telemetry. Requires FFmpeg/ffprobe on PATH and Node 22+.",
   "longDescription": "ShotNode Studio turns a described video into a declarative JSON project (one visual track joined by 27 FFmpeg transitions, overlay tracks for text/images, audio tracks mixed without normalization), validates it through a strict check gate, previews it frame-exactly, and renders it to a deterministic MP4 (same project + same assets + same FFmpeg build = same output). Projects are edited only through a validated JSON Patch protocol, so agent edits are atomic and never corrupt the document. Runs entirely on the user's machine.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "createdAt": "2026-11-21T00:00:00Z",
   "updatedAt": "2026-11-21T00:00:00Z",
   "repository": {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "shotnode-studio",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

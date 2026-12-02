@@ -10,7 +10,7 @@ nothing is uploaded, no telemetry.
 
 ```bash
 # Node 22+ and FFmpeg/ffprobe on PATH (check: ffmpeg -version)
-npm install -g shotnode-studio@0.1.0
+npm install -g shotnode-studio
 bash "$(dirname "$(command -v shotnode)")/../lib/node_modules/shotnode-studio/tools/setup_text_tool.sh" 2>/dev/null \
   || bash tools/setup_text_tool.sh          # one-time Pillow install for text overlays
 shotnode doctor --json                      # gate on ".ok": true

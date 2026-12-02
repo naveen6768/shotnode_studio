@@ -1,7 +1,7 @@
 {
   "name": "shotnode-studio",
-  "version": "0.1.0",
-  "description": "ShotNode Studio \u2014 agent-first video framework. Declarative video projects, deterministic FFmpeg rendering, CLI + local MCP server + agent skills. Desktop/agent companion to the ShotNode mobile editor.",
+  "version": "0.1.1",
+  "description": "ShotNode Studio — agent-first video framework. Declarative video projects, deterministic FFmpeg rendering, CLI + local MCP server + agent skills. Desktop/agent companion to the ShotNode mobile editor.",
   "license": "Apache-2.0",
   "author": "ShotNode contributors",
   "type": "module",
@@ -38,7 +38,9 @@
     "url": "git+https://github.com/naveen6768/shotnode_studio.git"
   },
   "homepage": "https://github.com/naveen6768/shotnode_studio#readme",
-  "bugs": { "url": "https://github.com/naveen6768/shotnode_studio/issues" },
+  "bugs": {
+    "url": "https://github.com/naveen6768/shotnode_studio/issues"
+  },
   "keywords": [
     "shotnode",
     "video",

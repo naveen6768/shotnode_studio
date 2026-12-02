@@ -10,7 +10,7 @@ most environment problems show up there with a `Fix:` line.
 | `doctor` shows ffmpeg/ffprobe ✗ | Not on PATH | Install FFmpeg; GUI-launched apps may need `env.PATH` in the MCP client config ([Agent setup](MCP_CLIENTS.md)) |
 | `textTool: Pillow not importable` | Text tool not set up | `bash tools/setup_text_tool.sh`; then re-run `doctor` |
 | `projectsRoot` ✗ | Can't create/write `~/ShotNodeProjects` | Fix permissions or point `SHOTNODE_PROJECTS_ROOT` elsewhere |
-| `shotnode: command not found` | Not installed globally | `npm install -g shotnode-studio@0.1.0` (or `npm link` in a checkout), or `node <checkout>/bin/shotnode.js` |
+| `shotnode: command not found` | Not installed globally | `npm install -g shotnode-studio` (or `npm link` in a checkout), or `node <checkout>/bin/shotnode.js` |
 | Desktop app exits instantly with "cannot run as Node" | Launcher set `ELECTRON_RUN_AS_NODE=1` | Start the app normally (`npm run app`); don't reuse a Node-mode env |
 | Desktop won't open remote debugging | Guard on packaged builds | Dev only: `SHOTNODE_ALLOW_DEBUG=1` or run from source / `--dev` |
 

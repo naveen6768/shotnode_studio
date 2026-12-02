@@ -1,7 +1,7 @@
 # CLI reference
 
 The `shotnode` CLI — every command, flag, exit code and output shape. Run as `shotnode <command>`
-(after `npm install -g shotnode-studio@0.1.0` / `npm link`) or `node <checkout>/bin/shotnode.js <command>`.
+(after `npm install -g shotnode-studio` / `npm link`) or `node <checkout>/bin/shotnode.js <command>`.
 
 **Failure contract:** failures print `✗ <what>` and a `Fix: <how>` hint, and exit non-zero —
 `2` = validation, `1` = runtime. Every command accepts `--json`.
