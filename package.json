@@ -1,6 +1,6 @@
 {
   "name": "shotnode-studio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "ShotNode Studio — agent-first video framework. Declarative video projects, deterministic FFmpeg rendering, CLI + local MCP server + agent skills. Desktop/agent companion to the ShotNode mobile editor.",
   "license": "Apache-2.0",
   "author": "ShotNode contributors",
@@ -87,5 +87,6 @@
     "@hyperframes/studio": "0.9.75",
     "@hyperframes/studio-server": "0.9.75",
     "hyperframes": "0.9.75"
-  }
+  },
+  "mcpName": "io.github.naveen6768/shotnode-studio"
 }
