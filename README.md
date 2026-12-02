@@ -29,7 +29,7 @@ agent writes project.json  →  shotnode check  →  preview frames  →  (you a
 
 ```bash
 # prerequisites: Node 22+, FFmpeg on PATH (any build; drawtext/freetype NOT required)
-npm install -g github:naveen6768/shotnode_studio
+npm install -g shotnode-studio@0.1.0
 bash "$(npm root -g)/shotnode-studio/tools/setup_text_tool.sh"  # one-time text renderer setup
 shotnode doctor                    # verify the environment
 
@@ -40,7 +40,7 @@ open ~/ShotNodeProjects/demo/renders/demo-good.mp4
 node examples/mcp_motion_graphics.mjs   # full motion-graphics teaser produced THROUGH the MCP tools end to end
 ```
 
-The npm registry package is not published yet. Install from the public repository above.
+The CLI and local MCP server are also available from the public npm registry.
 
 ## CLI
 

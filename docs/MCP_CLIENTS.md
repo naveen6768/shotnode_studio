@@ -10,7 +10,7 @@ nothing is uploaded, no telemetry.
 
 ```bash
 # Node 22+ and FFmpeg/ffprobe on PATH (check: ffmpeg -version)
-npm install -g github:naveen6768/shotnode_studio
+npm install -g shotnode-studio@0.1.0
 bash "$(dirname "$(command -v shotnode)")/../lib/node_modules/shotnode-studio/tools/setup_text_tool.sh" 2>/dev/null \
   || bash tools/setup_text_tool.sh          # one-time Pillow install for text overlays
 shotnode doctor --json                      # gate on ".ok": true
@@ -24,7 +24,7 @@ fails, run `tools/setup_text_tool.sh` from the package directory.
 All clients use the same server definition — **command** `shotnode`, **args** `["mcp"]` —
 only the config file differs.
 
-> **Zero-install (after the public npm release):** every snippet below also works without a
+> **Zero-install:** every snippet below also works without a
 > global install by using `"command": "npx", "args": ["-y", "shotnode-studio", "mcp"]`
 > instead of `"command": "shotnode", "args": ["mcp"]`. First run fetches the package; later
 > runs reuse the cache.

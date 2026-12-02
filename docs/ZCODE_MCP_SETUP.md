@@ -6,7 +6,7 @@ The MCP server is the same for every MCP client: `shotnode mcp` on stdio. For ot
 ## Server command
 
 ```bash
-shotnode mcp                        # after npm link / npm install -g github:naveen6768/shotnode_studio
+shotnode mcp                        # after npm link / npm install -g shotnode-studio@0.1.0
 node <studio-checkout>/bin/shotnode.js mcp   # from a checkout
 ```
 
