@@ -16,7 +16,7 @@ Any of these work — pick the first that applies:
 ```bash
 shotnode <command>                                 # after npm link / npm install -g
 node <studio-checkout>/bin/shotnode.js <command>   # from a checkout (absolute path, any cwd)
-npx shotnode-studio <command>                      # fetched on demand (CLI only)
+shotnode <command>                                # after installing from the public repository
 ```
 
 Do not call project scripts or internal modules directly. Run `doctor --json` first in a new
